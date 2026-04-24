@@ -986,7 +986,7 @@ void SceneTreeEditor::_update_tree(bool p_scroll_to_selected) {
 	tree_dirty = false;
 	node_cache.force_update = false;
 
-	if (!filter.strip_edges().is_empty() || !show_all_nodes) {
+	if (!filter.strip_edges().is_empty() || !show_all_nodes || show_only_scripted_nodes) {
 		_update_filter(nullptr, p_scroll_to_selected);
 	}
 }
@@ -1016,6 +1016,14 @@ bool SceneTreeEditor::_update_filter_helper(TreeItem *p_parent, bool p_scroll_to
 	// Now find other reasons to keep this Node, too.
 	PackedStringArray terms = filter.to_lower().split_spaces();
 	bool keep = _item_matches_all_terms(p_parent, terms);
+
+	if (show_only_scripted_nodes && keep) {
+		Node *n = get_node(p_parent->get_metadata(0));
+		if (n) {
+			Ref<Script> node_script = n->get_script();
+			keep = node_script.is_valid();
+		}
+	}
 
 	bool selectable = keep;
 	bool is_root = p_parent == tree->get_root();
@@ -2131,6 +2139,21 @@ void SceneTreeEditor::set_accessibility_warnings(bool p_enable, bool p_update_se
 		EditorSettings::get_singleton()->set("docks/scene_tree/accessibility_warnings", p_enable);
 	}
 	accessibility_warnings = p_enable;
+}
+
+void SceneTreeEditor::set_show_only_scripted_nodes(bool p_enable, bool p_update_settings) {
+	if (p_enable == show_only_scripted_nodes) {
+		return;
+	}
+
+	show_only_scripted_nodes = p_enable;
+
+	if (show_only_scripted_nodes) {
+		_update_filter();
+	} else {
+		node_cache.force_update = true;
+		_update_tree();
+	}
 }
 
 void SceneTreeEditor::set_connect_to_script_mode(bool p_enable) {

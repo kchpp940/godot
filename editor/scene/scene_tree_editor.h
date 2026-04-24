@@ -132,6 +132,7 @@ class SceneTreeEditor : public Control {
 	bool connect_to_script_mode = false;
 	bool connecting_signal = false;
 	bool update_when_invisible = true;
+	bool show_only_scripted_nodes = false;
 
 	int blocked;
 
@@ -257,6 +258,7 @@ public:
 	void set_auto_expand_selected(bool p_auto, bool p_update_settings);
 	void set_hide_filtered_out_parents(bool p_hide, bool p_update_settings);
 	void set_accessibility_warnings(bool p_enable, bool p_update_settings);
+	void set_show_only_scripted_nodes(bool p_enable, bool p_update_settings);
 	void set_connect_to_script_mode(bool p_enable);
 	void set_connecting_signal(bool p_enable);
 	void set_update_when_invisible(bool p_enable);

@@ -1792,6 +1792,7 @@ void SceneTreeDock::_notification(int p_what) {
 			button_create_script->set_button_icon(get_editor_theme_icon(SNAME("ScriptCreate")));
 			button_detach_script->set_button_icon(get_editor_theme_icon(SNAME("ScriptRemove")));
 			button_extend_script->set_button_icon(get_editor_theme_icon(SNAME("ScriptExtend")));
+			button_show_only_scripted->set_button_icon(get_editor_theme_icon(SNAME("Script")));
 			button_tree_menu->set_button_icon(get_editor_theme_icon(SNAME("GuiTabMenuHl")));
 
 			filter->set_right_icon(get_editor_theme_icon(SNAME("Search")));
@@ -4183,6 +4184,10 @@ void SceneTreeDock::_filter_changed(const String &p_filter) {
 	}
 }
 
+void SceneTreeDock::_show_only_scripted_toggled(bool p_pressed) {
+	scene_tree->set_show_only_scripted_nodes(p_pressed, false);
+}
+
 void SceneTreeDock::_filter_gui_input(const Ref<InputEvent> &p_event) {
 	Ref<InputEventMouseButton> mb = p_event;
 	if (mb.is_null()) {
@@ -5007,6 +5012,12 @@ SceneTreeDock::SceneTreeDock(Node *p_scene_root, EditorSelection *p_editor_selec
 	filter->connect(SceneStringName(gui_input), callable_mp(this, &SceneTreeDock::_filter_gui_input));
 	filter->get_menu()->connect(SceneStringName(id_pressed), callable_mp(this, &SceneTreeDock::_filter_option_selected));
 	_append_filter_options_to(filter->get_menu());
+
+	button_show_only_scripted = memnew(CheckButton);
+	button_show_only_scripted->set_theme_type_variation("FlatMenuButton");
+	button_show_only_scripted->set_tooltip_text(TTRC("Show only nodes with scripts attached."));
+	button_show_only_scripted->connect(SceneStringName(toggled), callable_mp(this, &SceneTreeDock::_show_only_scripted_toggled));
+	filter_hbc->add_child(button_show_only_scripted);
 
 	button_create_script = memnew(Button);
 	button_create_script->set_theme_type_variation("FlatMenuButton");

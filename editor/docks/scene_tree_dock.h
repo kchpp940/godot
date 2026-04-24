@@ -36,6 +36,7 @@
 #include "scene/resources/animation.h"
 
 class CheckBox;
+class CheckButton;
 class EditorData;
 class EditorSelection;
 class MenuButton;
@@ -116,6 +117,7 @@ class SceneTreeDock : public EditorDock {
 	Button *button_create_script = nullptr;
 	Button *button_detach_script = nullptr;
 	Button *button_extend_script = nullptr;
+	CheckButton *button_show_only_scripted = nullptr;
 	MenuButton *button_tree_menu = nullptr;
 
 	Button *node_shortcuts_toggle = nullptr;
@@ -276,6 +278,7 @@ class SceneTreeDock : public EditorDock {
 	void _filter_gui_input(const Ref<InputEvent> &p_event);
 	void _filter_option_selected(int option);
 	void _append_filter_options_to(PopupMenu *p_menu);
+	void _show_only_scripted_toggled(bool p_pressed);
 
 	void _perform_instantiate_scenes(const Vector<String> &p_files, Node *p_parent, int p_pos);
 	void _perform_create_audio_stream_players(const Vector<String> &p_files, Node *p_parent, int p_pos);
